@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internet Code Work — Online Code Likhein, Seekhein Aur Kaam Karein</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#0b1220;color:#e6edff;line-height:1.6}
+header{background:#101a30;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9;border-bottom:1px solid #22345e}
+.logo{font-size:23px;font-weight:900;color:#5eead4}.logo span{color:#facc15}nav a{margin-left:16px;color:#c7d6f5;text-decoration:none;font-weight:700}
+.hero{background:radial-gradient(circle at 80% 15%,#134e4a,#0b1220 65%);padding:64px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15}.hero p{margin:16px 0;font-size:18px;color:#c7d6f5}.hero img{width:100%;height:320px;object-fit:cover;border-radius:18px;border:2px solid #22345e}
+.btn{background:#facc15;color:#231a02;border:0;padding:13px 22px;border-radius:10px;font-weight:800;cursor:pointer;display:inline-block;text-decoration:none;margin:4px 4px 4px 0}
+.btn.teal{background:#14b8a6;color:#fff}.btn.ghost{background:transparent;color:#5eead4;border:2px solid #5eead4}.btn.small{padding:8px 14px}
+section{padding:52px 5%}.wrap{max-width:1150px;margin:auto}h2{font-size:32px;color:#5eead4;text-align:center}h3{color:#facc15}
+.sub{text-align:center;color:#9db4dd;margin:8px 0 28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#101a30;border:1px solid #22345e;border-radius:16px;overflow:hidden}.card img{width:100%;height:165px;object-fit:cover}.card div{padding:16px}.card p{color:#b9c9ec;font-size:14px}
+.box{background:#101a30;border:1px solid #22345e;border-radius:16px;padding:22px}.warn{background:#2a2103;border:1px solid #facc15;border-radius:12px;padding:14px;margin:16px 0;color:#fde68a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+textarea#code{width:100%;height:340px;background:#050a16;color:#a7f3d0;border:1px solid #22345e;border-radius:12px;padding:16px;font-family:Consolas,monospace;font-size:14px;line-height:1.5}
+iframe#preview{width:100%;height:340px;background:#fff;border:1px solid #22345e;border-radius:12px}
+pre{background:#050a16;border:1px solid #22345e;color:#a7f3d0;border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-word;font-family:Consolas,monospace;font-size:13px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0 26px}
+.flow span{background:#14b8a6;color:#fff;padding:10px 18px;border-radius:30px;font-weight:800}.flow i{color:#facc15;font-style:normal;font-weight:900}
+.opt{display:block;background:#0b1220;border:1px solid #22345e;border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}.opt:hover{border-color:#facc15}
+footer{background:#050a16;color:#9db4dd;text-align:center;padding:32px 5%;border-top:1px solid #22345e}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}nav{display:none}.hero img{height:230px}}
+</style></head><body>
+<header><div class="logo">Internet <span>Code Work</span> 💻</div><nav><a href="#editor">Code Editor</a><a href="#topics">Topics</a><a href="#freelance">Freelancing</a><a href="#quiz">Quiz</a></nav></header>
+<div class="hero"><div><h1>Internet Code Work — online code likhein, seekhein aur kaam karein</h1><p>Browser mein hi HTML, CSS aur JavaScript likh kar live result dekhein. Saath seekhein internet kese kaam karta hai aur online coding kaam kese milta hai.</p><a class="btn" href="#editor">Code Likhnna Shuru Karein</a><a class="btn ghost" href="#freelance">Freelancing Guide</a></div>
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Laptop par code" onerror="this.src='https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80'"></div>
+
+<section id="editor"><div class="wrap"><h2>Mini Code Editor — Live Preview</h2><p class="sub">Left side code badlein, right side result foran badal jayega. Template buttons se sample code load karein.</p>
+<div style="text-align:center;margin-bottom:16px"><button class="btn teal small" onclick="loadTpl('hello')">👋 Hello Page</button><button class="btn teal small" onclick="loadTpl('button')">🔘 Button + JS</button><button class="btn teal small" onclick="loadTpl('card')">🪪 Profile Card</button><button class="btn teal small" onclick="loadTpl('counter')">🔢 Counter App</button></div>
+<div class="two"><div><h3 style="margin-bottom:8px">&lt;/&gt; Code (HTML/CSS/JS)</h3><textarea id="code" spellcheck="false" oninput="runCode()"></textarea>
+<button class="btn" onclick="runCode()">▶ Run Karein</button><button class="btn ghost" onclick="copyCode()">Code Copy Karein</button> <span id="copyMsg" style="color:#5eead4;font-weight:700"></span></div>
+<div><h3 style="margin-bottom:8px">🌐 Live Preview</h3><iframe id="preview" sandbox="allow-scripts" title="Code preview"></iframe>
+<div class="warn"><b>Note:</b> Ye seekhne ke liye safe demo editor hai — code sirf aap ke browser mein chalta hai, kahin upload ya save nahi hota. Password ya personal maloomat code mein na likhein.</div></div></div></div></section>
+
+<section id="topics" style="background:#0e1730"><div class="wrap"><h2>Topics — Internet Aur Coding</h2><p class="sub">Pehle samjhein internet chalta kese hai, phir languages aur tools.</p>
+<div class="flow"><span>Browser</span><i>➜</i><span>DNS</span><i>➜</i><span>Server</span><i>➜</i><span>Website Files</span><i>➜</i><span>Screen Par Page</span></div>
+<div class="grid" id="topicGrid"></div></div></section>
+<section id="freelance"><div class="wrap"><h2>Freelancing — Online Coding Kaam</h2><p class="sub">Skill seekh kar online clients ke liye website/app banana.</p>
+<div class="warn"><b>Saaf baat:</b> Online kaam se kamai ki koi guarantee nahi hoti. Kaam skill, mehnat, waqt aur market par depend karta hai. Jo website ya shakhs "guaranteed earning" ka wada kare ya pehle paisay mange, us se bachein — wo fraud ho sakta hai.</div>
+<div class="grid">
+<div class="card"><div><h3>1️⃣ Skill Seekhein</h3><p>Pehle ek skill pakki karein — misal HTML/CSS/JavaScript se website banana. Chotay projects bana kar practice karein.</p></div></div>
+<div class="card"><div><h3>2️⃣ Portfolio Banayein</h3><p>Apne banaye hue 3–5 sample projects ek jagah dikhayein taake client ko kaam nazar aye.</p></div></div>
+<div class="card"><div><h3>3️⃣ Profile Banayein</h3><p>Freelancing website par saaf profile: photo, skill, sample kaam aur sahi tafseel. Jhoot na likhein.</p></div></div>
+<div class="card"><div><h3>4️⃣ Proposal Likhein</h3><p>Client ke kaam ko parh kar jawab dein: masla samjha, hal kya dunga, waqt kitna lagega. Copy-paste proposal kaam nahi karta.</p></div></div>
+<div class="card"><div><h3>5️⃣ Kaam Waqt Par Dein</h3><p>Jo wada karein wo pura karein, client ko progress batate rahein — achi rating se agla kaam milta hai.</p></div></div>
+<div class="card"><div><h3>🛡 Safety</h3><p>Payment hamesha platform ke through lein, bahar deal aur advance fees wali offer se bachein. Password/OTP kisi ko na dein.</p></div></div></div>
+<div class="box" style="margin-top:24px"><h3>Code Examples — Copy Karke Editor Mein Try Karein</h3><div id="exBox" style="margin-top:14px"></div></div></div></section>
+
+<section id="quiz" style="background:#0e1730"><div class="wrap"><h2>Quiz Aur Roadmap</h2><p class="sub">5 sawal test karein, phir seekhne ka rasta dekhein.</p>
+<div class="box" style="max-width:760px;margin:auto"><div id="quizBox"></div><button class="btn" onclick="checkQuiz()">Result Dekhein</button> <span id="score" style="font-weight:900;color:#facc15"></span></div>
+<div class="box" style="margin-top:24px"><h3>🗺 Roadmap — Seekhne Ka Rasta</h3><ol style="margin:12px 0 0 20px">
+<li><b>HTML</b> — page ka dhacha (heading, paragraph, button, image).</li>
+<li><b>CSS</b> — rang, size aur design.</li>
+<li><b>JavaScript</b> — button click, calculator, form jaisi harkat.</li>
+<li><b>Projects</b> — calculator, to-do list, apni portfolio website banayein.</li>
+<li><b>GitHub</b> — code online mehfooz rakhein aur portfolio dikhayein.</li>
+<li><b>Freelancing</b> — profile, proposal aur pehla chota kaam.</li></ol></div></div></section>
+<footer><p><b>Internet Code Work</b> — online code likhein, seekhein aur kaam karein.</p><p>Educational demo — kamai ki koi guarantee nahi, code sirf aap ke browser mein chalta hai.</p></footer>
+<script>
+document.querySelectorAll('a').forEach(a=>{if(a.textContent.includes('Likhnna'))a.textContent='Code Likhna Shuru Karein'});
+const TPL={
+hello:`<h1 style="color:#0a7ebd;font-family:Arial">Assalam-o-Alaikum! 👋</h1>\n<p style="font-family:Arial">Ye meri pehli website hai.\nNaam yahan badal kar dekhein.</p>\n<button style="background:#0a7ebd;color:#fff;border:0;padding:10px 18px;border-radius:8px">Click Karein</button>`,
+button:`<h2 style="font-family:Arial">Button + JavaScript</h2>\n<p id="msg" style="font-family:Arial">Button dabayein...</p>\n<button onclick="document.getElementById('msg').textContent='Zabardast! JS chal gaya 🎉'" style="background:#14b8a6;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-weight:bold">Dabayein</button>`,
+card:`<div style="font-family:Arial;max-width:300px;margin:30px auto;background:linear-gradient(120deg,#173a8a,#2f6fd6);color:#fff;border-radius:16px;padding:24px;text-align:center">\n<div style="font-size:48px">👤</div>\n<h2>Ahmed Raza</h2>\n<p>Web Developer (Sample)</p>\n<p>HTML • CSS • JavaScript</p>\n</div>`,
+counter:`<h2 style="font-family:Arial;text-align:center">Counter App</h2>\n<h1 id="n" style="font-family:Arial;text-align:center;font-size:56px">0</h1>\n<div style="text-align:center">\n<button onclick="chg(-1)" style="padding:12px 22px;font-size:20px">−</button>\n<button onclick="chg(1)" style="padding:12px 22px;font-size:20px">+</button>\n</div>\n<script>let c=0;function chg(d){c+=d;document.getElementById('n').textContent=c}<\/script>`};
+function runCode(){document.getElementById('preview').srcdoc=document.getElementById('code').value}
+function loadTpl(k){document.getElementById('code').value=TPL[k];runCode()}
+function copyCode(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('code').value);document.getElementById('copyMsg').textContent='✓ Code copy ho gaya.'}
+loadTpl('hello');
+const topics=[
+['Internet Kese Kaam Karta Hai','photo-1451187580459-43490279c0fa','Aap browser mein website ka naam likhte hain, DNS us naam ko server ke address mein badalta hai, server website ki files bhejta hai aur browser page bana kar dikhata hai.'],
+['DNS — Internet Ki Phone Book','photo-1544197150-b99a580bb7a8','DNS naam (misal example.com) ko number walay address (IP) mein badalta hai, taake browser sahi server tak pohanch sake.'],
+['Server Kya Hai','photo-1558494949-ef010cbdcc31','Server ek taqatwar computer hai jo website ki files rakhta hai aur mangne par bhej deta hai — din raat online.'],
+['Browser Kya Karta Hai','photo-1547658719-da2b51169166','Browser (Chrome waghera) HTML/CSS/JS files ko parh kar khoobsurat page ki shakal mein dikhata hai.'],
+['Coding Languages','photo-1461749280684-dccba630e2f6','HTML page ka dhacha, CSS design, JavaScript harkat. Is ke baad Python, PHP waghera — pehle ek language pakki karein.'],
+['Tools — VS Code Aur GitHub','photo-1498050108023-c5249f4df085','VS Code code likhne ka mashhoor free editor hai. GitHub par code mehfooz rakha aur duniya ko dikhaya jata hai — portfolio ke liye behtareen.']];
+function img(id){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`}
+document.getElementById('topicGrid').innerHTML=topics.map(t=>`<div class="card"><img src="${img(t[1])}" onerror="this.src='${img('photo-1498050108023-c5249f4df085')}'"><div><h3>${t[0]}</h3><p>${t[2]}</p></div></div>`).join('');
+const examples=[
+['HTML — Heading Aur Paragraph','<h1>Meri Website</h1>\n<p>Ye ek paragraph hai.</p>'],
+['CSS — Rang Badalna','<h1 style="color:red">Laal Heading</h1>\n<p style="background:yellow">Peela background</p>'],
+['JavaScript — Alert','<button onclick="alert(\'Assalam-o-Alaikum!\')">Salam Karein</button>']];
+document.getElementById('exBox').innerHTML=examples.map((e,i)=>`<h3 style="margin-top:16px">${e[0]}</h3><pre>${e[1].replace(/</g,'&lt;')}</pre><button class="btn teal small" onclick="tryExample(${i})">Editor Mein Try Karein</button>`).join('');
+function tryExample(i){document.getElementById('code').value=examples[i][1];runCode();document.getElementById('editor').scrollIntoView({behavior:'smooth'})}
+const quiz=[
+['DNS ka kaam kya hai?',['Website ka rang badalna','Naam ko server address mein badalna','Photo edit karna'],1],
+['Page ka dhacha konsi language banati hai?',['CSS','HTML','Python'],1],
+['Design/rang ke liye konsi language hai?',['CSS','HTML','SQL'],0],
+['Button click par harkat konsi language karti hai?',['JavaScript','HTML','CSS'],0],
+['Freelancing mein kamai ki guarantee hoti hai?',['Ji, pakki','Nahi, skill aur mehnat par hai','Sirf profile banane se'],1]];
+document.getElementById('quizBox').innerHTML=quiz.map((q,i)=>`<p style="font-weight:800;margin-top:14px">${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" style="width:auto;margin-right:8px">${o}</label>`).join('')).join('');
+function checkQuiz(){let s=0;quiz.forEach((q,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);if(sel&&parseInt(sel.value)===q[2])s++});document.getElementById('score').textContent=`Aap ka score: ${s} / 5 `+(s===5?'🏆 Zabardast!':s>=3?'👍 Acha hai!':'📚 Topics dobara parhein.')}
+</script></body></html>
